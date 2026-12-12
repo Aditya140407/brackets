@@ -1,0 +1,388 @@
+{
+ "players": [
+  "Kai_Legend",
+  "Jd",
+  "RAJ",
+  "Seishiro|ヤギ",
+  "DRANOX",
+  "Dedipya Sharma",
+  "Ayaan",
+  "Mr Anonymous",
+  "Sai",
+  "Zetou",
+  "Suvashish",
+  "Aatif",
+  "ANKIT",
+  "Rohan",
+  "Shivansh",
+  "BILAL",
+  "Mad•BIRD 005",
+  "DIB",
+  "Mayank Anand",
+  "Harsh",
+  "vaividhya",
+  "Sukhman",
+  "Bull",
+  "! ARDI OG",
+  "Shourya",
+  "Kraze bs",
+  "Suffering_BS",
+  "Fear Punisher",
+  "Frost",
+  "愛 | Flame",
+  "Heavenlyyy",
+  "DASH",
+  "mEeTo09",
+  "cryBaby",
+  "Rahul",
+  "Atharv",
+  "Harshal",
+  "adit swain",
+  "S2K",
+  "SHAHED AHMED",
+  "-HADES",
+  "Makima",
+  "Griffon",
+  "adumbwhoisnumb",
+  "Cheesy",
+  "Dev Po",
+  "Immortal_pheonix",
+  "Bixxare",
+  "Spammers",
+  "Dhairyaking4",
+  "Not",
+  "dedwdqwd",
+  "IMMORTAL",
+  "Ddd239",
+  "Karan",
+  "Snowifyy",
+  "Navneet",
+  "Shrijan",
+  "CLOWN",
+  "Thunderstrike",
+  "IShan01.★",
+  "Bredcrums",
+  "xan",
+  "arav",
+  "Chef30",
+  "Om Narayan",
+  "Naman__005",
+  "Krishna",
+  "VexorYT",
+  "HOLY_KinnzzZ",
+  "AAQUIIBB",
+  "darkvenom",
+  "Gaurav",
+  "UnBuffed",
+  "Iwonderwho",
+  "Shadow"
+ ],
+ "r1": [
+  [
+   75,
+   7
+  ],
+  [
+   17,
+   43
+  ],
+  [
+   42,
+   26
+  ],
+  [
+   50,
+   23
+  ],
+  [
+   12,
+   67
+  ],
+  [
+   8,
+   24
+  ],
+  [
+   47,
+   58
+  ],
+  [
+   32,
+   65
+  ],
+  [
+   59,
+   6
+  ],
+  [
+   60,
+   20
+  ],
+  [
+   5,
+   46
+  ],
+  [
+   10,
+   61
+  ]
+ ],
+ "r2": [
+  [
+   {
+    "m": 1
+   },
+   {
+    "p": 3
+   }
+  ],
+  [
+   {
+    "p": 1
+   },
+   {
+    "p": 72
+   }
+  ],
+  [
+   {
+    "m": 2
+   },
+   {
+    "p": 39
+   }
+  ],
+  [
+   {
+    "p": 19
+   },
+   {
+    "p": 57
+   }
+  ],
+  [
+   {
+    "p": 64
+   },
+   {
+    "p": 13
+   }
+  ],
+  [
+   {
+    "m": 3
+   },
+   {
+    "p": 36
+   }
+  ],
+  [
+   {
+    "p": 9
+   },
+   {
+    "p": 74
+   }
+  ],
+  [
+   {
+    "p": 37
+   },
+   {
+    "p": 40
+   }
+  ],
+  [
+   {
+    "m": 4
+   },
+   {
+    "p": 44
+   }
+  ],
+  [
+   {
+    "p": 55
+   },
+   {
+    "p": 38
+   }
+  ],
+  [
+   {
+    "m": 5
+   },
+   {
+    "p": 51
+   }
+  ],
+  [
+   {
+    "p": 22
+   },
+   {
+    "p": 56
+   }
+  ],
+  [
+   {
+    "p": 35
+   },
+   {
+    "p": 54
+   }
+  ],
+  [
+   {
+    "m": 6
+   },
+   {
+    "p": 31
+   }
+  ],
+  [
+   {
+    "p": 2
+   },
+   {
+    "p": 52
+   }
+  ],
+  [
+   {
+    "p": 30
+   },
+   {
+    "p": 70
+   }
+  ],
+  [
+   {
+    "m": 7
+   },
+   {
+    "p": 25
+   }
+  ],
+  [
+   {
+    "p": 33
+   },
+   {
+    "p": 4
+   }
+  ],
+  [
+   {
+    "m": 8
+   },
+   {
+    "p": 29
+   }
+  ],
+  [
+   {
+    "p": 66
+   },
+   {
+    "p": 11
+   }
+  ],
+  [
+   {
+    "p": 18
+   },
+   {
+    "p": 48
+   }
+  ],
+  [
+   {
+    "m": 9
+   },
+   {
+    "p": 49
+   }
+  ],
+  [
+   {
+    "p": 14
+   },
+   {
+    "p": 73
+   }
+  ],
+  [
+   {
+    "p": 45
+   },
+   {
+    "p": 69
+   }
+  ],
+  [
+   {
+    "m": 10
+   },
+   {
+    "p": 62
+   }
+  ],
+  [
+   {
+    "p": 53
+   },
+   {
+    "p": 68
+   }
+  ],
+  [
+   {
+    "m": 11
+   },
+   {
+    "p": 0
+   }
+  ],
+  [
+   {
+    "p": 28
+   },
+   {
+    "p": 21
+   }
+  ],
+  [
+   {
+    "p": 16
+   },
+   {
+    "p": 63
+   }
+  ],
+  [
+   {
+    "m": 12
+   },
+   {
+    "p": 27
+   }
+  ],
+  [
+   {
+    "p": 71
+   },
+   {
+    "p": 41
+   }
+  ],
+  [
+   {
+    "p": 34
+   },
+   {
+    "p": 15
+   }
+  ]
+ ]
+}
