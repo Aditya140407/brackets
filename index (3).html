@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Wave 1v1 Bracket</title>
+<meta name="description" content="Live bracket for the Golden Wave Gaming 1v1 Brawl Stars tournament.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5fa;--surface:#ffffff;--ink:#0f1a2e;--muted:#566280;--line:#d2d9ea;
+  --blue:#244a9a;--blue-soft:#e3ebfc;--gold:#9a6a00;--gold-soft:#fcf0cb;
+  --win:#176f44;--win-soft:#d8f1e3;--lose:#8892a8;--focus:#244a9a;
+  --head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1424;--surface:#152038;--ink:#e8edf8;--muted:#9aa7c4;--line:#2a3757;
+  --blue:#8db0ff;--blue-soft:#1b2b52;--gold:#f0c24a;--gold-soft:#3a2f10;
+  --win:#5fd89c;--win-soft:#113627;--lose:#6c7794;--focus:#8db0ff;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424;--surface:#152038;--ink:#e8edf8;--muted:#9aa7c4;--line:#2a3757;
+  --blue:#8db0ff;--blue-soft:#1b2b52;--gold:#f0c24a;--gold-soft:#3a2f10;
+  --win:#5fd89c;--win-soft:#113627;--lose:#6c7794;--focus:#8db0ff;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--body)}
+.wrap{max-width:1500px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(22px,4vw,32px)/1.1 var(--head);margin:0;letter-spacing:.2px;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip b{color:var(--ink);font-weight:600}
+.champ{margin-top:14px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);border-radius:8px;padding:10px 14px;font:600 15px var(--head)}
+.bar{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{border:0;background:transparent;border-radius:6px;padding:6px 14px;color:var(--muted);font-weight:500}
+.tab[aria-selected="true"]{background:var(--blue-soft);color:var(--blue)}
+.search{flex:1 1 220px;min-width:0;max-width:340px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 13px;font-weight:500}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0d1424}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1424}}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.editbar{margin-top:12px;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--surface)}
+.editbar p{margin:0;flex:1 1 260px;color:var(--muted)}
+.msg{margin-top:10px;color:var(--muted)}
+.msg.err{color:#c0392b}
+.zoom{display:flex;gap:4px;margin-left:auto}
+.zoom .btn{padding:5px 10px}
+.scroller{margin-top:14px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+svg{display:block}
+svg text{font-family:var(--body)}
+.slot rect{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.2}
+.slot text{fill:var(--ink);font-size:11.5px;font-weight:600}
+.slot.empty rect{fill:var(--surface);stroke:var(--lose)}
+.slot.empty text{fill:var(--muted);font-weight:400}
+.slot.win rect{fill:var(--win-soft);stroke:var(--win);stroke-width:1.8}
+.slot.win text{fill:var(--win)}
+.slot.lose rect{fill:var(--surface);stroke:var(--line)}
+.slot.lose text{fill:var(--lose);text-decoration:line-through}
+.slot.hit rect{stroke:var(--gold);stroke-width:3}
+.slot.edit{cursor:pointer}
+.slot.edit:hover rect{stroke-width:2.4}
+.ln{fill:none;stroke:var(--muted);stroke-width:1.3;opacity:.7}
+.tag rect{fill:var(--ink)}
+.tag text{fill:var(--bg);font-size:9px;font-weight:700;text-anchor:middle}
+.colh{fill:var(--muted);font-size:12px;font-weight:600;text-anchor:middle;letter-spacing:.4px}
+.finalh{fill:var(--ink);font:700 22px var(--head);text-anchor:middle;letter-spacing:2px}
+.champh{fill:var(--gold);font:700 16px var(--head);text-anchor:middle;letter-spacing:2px}
+.champbox{fill:var(--gold-soft);stroke:var(--gold);stroke-width:1.6}
+.champtxt{fill:var(--gold);font:700 14px var(--head);text-anchor:middle}
+.rounds{margin-top:14px;display:flex;flex-direction:column;gap:26px}
+.round h2{font:700 18px var(--head);margin:0}
+.round .note{margin:2px 0 10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:8px;overflow:hidden}
+.card header{display:flex;justify-content:space-between;padding:6px 10px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.card header b{color:var(--ink);font-weight:600}
+.row{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;min-height:36px;overflow-wrap:anywhere}
+.row + .row{border-top:1px solid var(--line)}
+.row.tbd{color:var(--muted)}
+.row.win{background:var(--win-soft);color:var(--win);font-weight:600}
+.row.lose{color:var(--lose);text-decoration:line-through}
+.row.hit{box-shadow:inset 3px 0 var(--gold)}
+.row.edit:not(:disabled):hover{background:var(--blue-soft)}
+.row:disabled{cursor:default;color:inherit}
+.empty-note{color:var(--muted);padding:20px 0}
+@media (prefers-reduced-motion:no-preference){.btn,.row{transition:background .15s}}
+
+.panel{margin-top:12px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;display:grid;gap:10px;max-width:560px}
+.panel label{display:grid;gap:4px;font-weight:500}
+.panel input{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 10px;font:inherit;min-width:0}
+.panel p{margin:0;color:var(--muted);font-size:13px}
+.panel .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+.sharebox{margin-top:14px}
+.sharebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sharebar label{display:flex;gap:8px;align-items:center;font-weight:500;flex-wrap:wrap}
+.sharebar select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;max-width:100%}
+.sharepre{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f7fb}
+.sharepre svg{display:block;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var P=[],R1=[],R2=[],results={},saved={},updated=null,M={},LAY=null,ready=false;
+var CFG={repo:'',branch:'main',token:''};
+try{var c0=JSON.parse(localStorage.getItem('gwg-gh')||'null');if(c0)CFG=Object.assign(CFG,c0)}catch(e){}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+var ROUNDS=[
+ {name:'Round 1',from:1,to:12,note:'Play-in. Spike only.'},
+ {name:'Round 2',from:13,to:44,note:'Spike only.'},
+ {name:'Round 3',from:45,to:60,note:'Spike only.'},
+ {name:'Round of 16',from:61,to:68,note:'Spike only.'},
+ {name:'Quarter-finals',from:69,to:72,note:'Best of 3: Carl, then Meeple, then Piper.'},
+ {name:'Semi-finals',from:73,to:74,note:'Best of 3: Lola, then 8-Bit, then Mandy.'},
+ {name:'Final',from:75,to:75,note:'Best of 3: Colt, then Nani, then Gray.'}
+];
+
+/* ---------- match graph ---------- */
+function buildGraph(){
+  M={};
+  R1.forEach(function(p,i){M[i+1]={id:i+1,a:{p:p[0]},b:{p:p[1]}}});
+  R2.forEach(function(e,j){M[13+j]={id:13+j,a:e[0],b:e[1]}});
+  function feed(start,count,prev){for(var i=0;i<count;i++)M[start+i]={id:start+i,a:{m:prev+2*i},b:{m:prev+2*i+1}}}
+  feed(45,16,13);feed(61,8,45);feed(69,4,61);feed(73,2,69);feed(75,1,73);
+}
+function resolve(src){if(src.p!=null)return src.p;var w=results[src.m];return w===undefined?null:w}
+function parts(id){return [resolve(M[id].a),resolve(M[id].b)]}
+function normalize(){for(var id=1;id<=75;id++){var w=results[id];if(w===undefined)continue;var pp=parts(id);if(w!==pp[0]&&w!==pp[1])delete results[id]}}
+
+/* ---------- bracket geometry ---------- */
+var BW=150,BH=22,GAP=38,ROW=26,TOP=48,PAD=16;
+var W=2*(PAD+7*BW+6*GAP)+170,H=TOP+32*ROW+30;
+function layout(){
+  var boxes=[],paths=[],tags=[],heads=[];
+  function X(side,c){var xl=PAD+c*(BW+GAP);return side===0?xl:W-xl-BW}
+  function yS(s){return TOP+ROW/2+s*ROW}
+  function join(side,c,y1,y2,n,yn){
+    var xr=side===0?X(side,c)+BW:X(side,c),d=side===0?1:-1,xm=xr+d*GAP/2;
+    var xn=side===0?X(side,c+1):X(side,c+1)+BW,ym=(y1+y2)/2;
+    paths.push([[xr,y1],[xm,y1],[xm,ym]],[[xr,y2],[xm,y2],[xm,ym]],[[xm,ym],[xn,yn]]);
+    tags.push({x:xm,y:ym,n:n});
+  }
+  var names=['ROUND 1','ROUND 2','ROUND 3','ROUND OF 16','QUARTER-FINAL','SEMI-FINAL','FINALIST'];
+  var mc={2:[45,8],3:[61,4],4:[69,2],5:[73,1]},prev={2:13,3:45,4:61,5:69};
+  var fin=[];
+  for(var side=0;side<2;side++){
+    names.forEach(function(n,c){heads.push({x:X(side,c)+BW/2,y:TOP-24,t:n})});
+    var ys=[];
+    for(var k=0;k<16;k++){
+      var j=side*16+k,m=13+j;
+      for(var t=0;t<2;t++){
+        var s=k*2+t,y=yS(s),e=R2[j][t],x=X(side,1);
+        if(e.m!=null){
+          var w=e.m,pr=R1[w-1],xa=X(side,0);
+          boxes.push({x:x,y:y,m:m,side:t,src:{m:w},fb:'Winner M'+w});
+          boxes.push({x:xa,y:y-BH/2-2,m:w,side:0,src:{p:pr[0]},fb:''});
+          boxes.push({x:xa,y:y+BH/2+2,m:w,side:1,src:{p:pr[1]},fb:''});
+          join(side,0,y-BH/2-2,y+BH/2+2,w,y);
+        }else{
+          boxes.push({x:x,y:y,m:m,side:t,src:{p:e.p},fb:''});
+        }
+        ys.push(y);
+      }
+      join(side,1,ys[ys.length-2],ys[ys.length-1],m,(ys[ys.length-2]+ys[ys.length-1])/2);
+    }
+    var cur=[];for(var i=0;i<16;i++)cur.push((ys[2*i]+ys[2*i+1])/2);
+    for(var c=2;c<=5;c++){
+      var st=mc[c][0],per=mc[c][1],ps=prev[c];
+      cur.forEach(function(y,i){
+        var pm=ps+side*cur.length+i,nx=st+side*per+Math.floor(i/2);
+        boxes.push({x:X(side,c),y:y,m:nx,side:i%2,src:{m:pm},fb:'Winner M'+pm});
+      });
+      var nxt=[];
+      for(var q2=0;q2<cur.length/2;q2++){
+        var yn=(cur[2*q2]+cur[2*q2+1])/2;
+        join(side,c,cur[2*q2],cur[2*q2+1],st+side*per+q2,yn);nxt.push(yn);
+      }
+      cur=nxt;
+    }
+    var fy=cur[0];fin.push(fy);
+    boxes.push({x:X(side,6),y:fy,m:75,side:side,src:{m:73+side},fb:'Winner M'+(73+side)});
+  }
+  var fy2=fin[0];
+  paths.push([[X(0,6)+BW,fy2],[X(1,6),fy2]]);
+  tags.push({x:W/2,y:fy2,n:75});
+  return {boxes:boxes,paths:paths,tags:tags,heads:heads,fy:fy2};
+}
+
+
+/* ---------- shortened bracket image (for sharing) ---------- */
+var shareSel='auto';
+function autoStart(){
+  for(var i=1;i<=6;i++){for(var id=ROUNDS[i].from;id<=ROUNDS[i].to;id++){if(results[id]===undefined)return i}}
+  return 6;
+}
+function shareStart(){return shareSel==='auto'?autoStart():+shareSel}
+function shareSvg(si){
+  var C={bg:'#f5f7fb',ink:'#14213d',muted:'#5b6780',box:'#e4ecfb',boxS:'#2f4f8f',win:'#d9f2e4',winS:'#1b7a4b',lose:'#8a93a8',gold:'#9a6a00',goldF:'#fdf0c8',ln:'#3b4a6b',tag:'#1f2d4d',empty:'#ffffff',emptyS:'#8a97b0'};
+  var rd=ROUNDS[si],n0=rd.to-rd.from+1,bps=si===6?1:n0;
+  var ROWh=bps<=2?56:bps<=4?50:bps<=8?44:bps<=16?36:28;
+  var bh=Math.round(ROWh*.74),bw=bps<=8?210:bps<=16?185:160,gap=44,pad=24,cw=240,K=6-si;
+  var fs=Math.min(15,Math.round(bh*.5)),maxc=Math.floor(bw/(fs*.56));
+  var W2=2*(pad+K*(bw+gap)+bw)+cw,topy=150;
+  function X(side,c){var xl=pad+c*(bw+gap);return side===0?xl:W2-xl-bw}
+  function Y(k){return topy+ROWh/2+k*ROWh}
+  var out=[],ymap={},H2=0;
+  function box(x,y,src,matchId){
+    var idx=resolve(src),w=results[matchId],cls='n',fill=C.empty,st=C.emptyS,tc=C.muted,wt=400,dec='',label;
+    if(idx!=null){fill=C.box;st=C.boxS;tc=C.ink;wt=700;if(w!==undefined){if(w===idx){fill=C.win;st=C.winS;tc=C.winS}else{fill='#ffffff';st='#d2d9ea';tc=C.lose;dec=' text-decoration="line-through"'}}label=trunc(P[idx],maxc)}
+    else label='Winner M'+src.m;
+    out.push('<rect x="'+x+'" y="'+(y-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="5" fill="'+fill+'" stroke="'+st+'" stroke-width="1.5"/>'
+      +'<text x="'+(x+bw/2)+'" y="'+(y+fs*.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+wt+'" fill="'+tc+'"'+dec+'>'+esc(label)+'</text>');
+  }
+  function line(pts){out.push('<polyline fill="none" stroke="'+C.ln+'" stroke-width="1.6" points="'+pts.map(function(a){return a[0]+','+a[1]}).join(' ')+'"/>')}
+  function tag(x,y,nn){out.push('<rect x="'+(x-15)+'" y="'+(y-8)+'" width="30" height="16" rx="3" fill="'+C.tag+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">M'+nn+'</text>')}
+  function join(side,c,y1,y2,nn,yn){
+    var xr=side===0?X(side,c)+bw:X(side,c),d=side===0?1:-1,xm=xr+d*gap/2,xn=side===0?X(side,c+1):X(side,c+1)+bw,ym=(y1+y2)/2;
+    line([[xr,y1],[xm,y1],[xm,ym]]);line([[xr,y2],[xm,y2],[xm,ym]]);line([[xm,ym],[xn,yn]]);tag(xm,ym,nn);
+  }
+  for(var side=0;side<2;side++){
+    for(var r=si;r<=5;r++){
+      var R=ROUNDS[r],n=R.to-R.from+1,half=n/2,col=r-si;
+      out.push('<text x="'+(X(side,col)+bw/2)+'" y="'+(topy-18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+C.muted+'" letter-spacing="1">'+esc(R.name.toUpperCase())+'</text>');
+      for(var i=0;i<half;i++){
+        var id=R.from+side*half+i,yA,yB;
+        if(r===si){yA=Y(2*i);yB=Y(2*i+1)}else{yA=ymap[M[id].a.m];yB=ymap[M[id].b.m]}
+        box(X(side,col),yA,M[id].a,id);box(X(side,col),yB,M[id].b,id);
+        var ym=(yA+yB)/2;ymap[id]=ym;join(side,col,yA,yB,id,ym);
+      }
+    }
+  }
+  var fy=si===6?Y(0):ymap[73];
+  if(K>=1)for(var sd=0;sd<2;sd++)out.push('<text x="'+(X(sd,K)+bw/2)+'" y="'+(topy-18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+C.muted+'" letter-spacing="1">FINALIST</text>');
+  else for(var sd2=0;sd2<2;sd2++)out.push('<text x="'+(X(sd2,K)+bw/2)+'" y="'+(topy-18)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+C.muted+'" letter-spacing="1">FINALIST</text>');
+  box(X(0,K),fy,{m:73},75);box(X(1,K),fy,{m:74},75);
+  var cx=W2/2;
+  line([[X(0,K)+bw,fy],[X(1,K),fy]]);tag(cx,fy,75);
+  out.push('<text x="'+cx+'" y="'+(fy-40)+'" text-anchor="middle" font-size="26" font-weight="800" fill="'+C.ink+'" letter-spacing="3">FINAL</text>');
+  out.push('<line x1="'+cx+'" y1="'+(fy+9)+'" x2="'+cx+'" y2="'+(fy+64)+'" stroke="'+C.ln+'" stroke-width="1.6"/>');
+  out.push('<text x="'+cx+'" y="'+(fy+92)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+C.gold+'" letter-spacing="3">CHAMPION</text>');
+  out.push('<rect x="'+(cx-100)+'" y="'+(fy+102)+'" width="200" height="46" rx="7" fill="'+C.goldF+'" stroke="'+C.gold+'" stroke-width="2"/>');
+  out.push('<text x="'+cx+'" y="'+(fy+131)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+C.gold+'">'+esc(results[75]===undefined?'':trunc(P[results[75]],20))+'</text>');
+  out.push('<text x="'+cx+'" y="'+(fy+176)+'" text-anchor="middle" font-size="14" fill="'+C.muted+'">Prize: Brawl Pass</text>');
+  H2=Math.max(topy+bps*ROWh+50,fy+205);
+  var known=0,tot=n0*2;
+  for(var id2=rd.from;id2<=rd.to;id2++){var pp=parts(id2);known+=(pp[0]!=null)+(pp[1]!=null)}
+  var sub=si===6?'The final':(known===tot?tot+' players remaining':known+' of '+tot+' players decided so far');
+  var head='<rect width="'+W2+'" height="'+H2+'" fill="'+C.bg+'"/>'
+    +'<text x="'+cx+'" y="46" text-anchor="middle" font-size="30" font-weight="800" fill="'+C.ink+'" letter-spacing="1">GOLDEN WAVE GAMING 1v1 TOURNAMENT</text>'
+    +'<text x="'+cx+'" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="'+C.boxS+'">'+esc(rd.name+' • '+sub)+'</text>'
+    +'<text x="'+cx+'" y="108" text-anchor="middle" font-size="15" fill="'+C.muted+'">'+esc(rd.note)+'</text>';
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W2+'" height="'+H2+'" viewBox="0 0 '+W2+' '+H2+'" font-family="Arial, Helvetica, sans-serif">'+head+out.join('')+'</svg>';
+  return {svg:svg,w:W2,h:H2,name:rd.name};
+}
+function downloadPng(){
+  var o=shareSvg(shareStart()),img=new Image();
+  img.onload=function(){
+    var c=document.createElement('canvas'),sc=2;c.width=o.w*sc;c.height=o.h*sc;
+    var g=c.getContext('2d');g.scale(sc,sc);g.drawImage(img,0,0,o.w,o.h);
+    c.toBlob(function(b){
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download='bracket-'+o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+    },'image/png');
+  };
+  img.onerror=function(){say('Could not make the image. Take a screenshot of the preview instead.',true)};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(o.svg);
+}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function trunc(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function getJSON(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
+
+/* ---------- state ---------- */
+var q='',tab='bracket',editing=false,zoom='fit',dirty=false,busy=false;
+var root=document.getElementById('app'),ui={};
+function played(){return Object.keys(results).length}
+function hitName(i){return !!q&&i!=null&&P[i].toLowerCase().indexOf(q)>=0}
+function matchHit(id){return !q||parts(id).some(hitName)}
+function say(t,err){ui.msg.textContent=t;ui.msg.className='msg'+(err?' err':'')}
+function setWinner(id,idx){
+  if(!editing||idx==null)return;
+  if(results[id]===idx)delete results[id];else results[id]=idx;
+  normalize();dirty=true;say('');render();
+}
+
+/* ---------- rendering ---------- */
+function zv(){
+  if(zoom==='fit'){var a=(ui.scroller&&ui.scroller.clientWidth)||window.innerWidth;return Math.max(.5,Math.min(1,(a-2)/W))}
+  return zoom;
+}
+function renderBracket(){
+  var z=zv();
+  var h='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+Math.round(W*z)+'" height="'+Math.round(H*z)+'" role="group" aria-label="Tournament bracket">';
+  LAY.heads.forEach(function(x){h+='<text class="colh" x="'+x.x+'" y="'+x.y+'">'+x.t+'</text>'});
+  LAY.paths.forEach(function(p){h+='<polyline class="ln" points="'+p.map(function(a){return a[0]+','+a[1]}).join(' ')+'"/>'});
+  LAY.boxes.forEach(function(b){
+    var w=results[b.m],cls='slot',bi=resolve(b.src);
+    if(bi!=null){cls+=' has';if(w!==undefined)cls+=(w===bi?' win':' lose')}else cls+=' empty';
+    if(hitName(bi))cls+=' hit';
+    var can=editing&&bi!=null;if(can)cls+=' edit';
+    var label=bi!=null?trunc(P[bi],20):b.fb;
+    h+='<g class="'+cls+'" data-m="'+b.m+'" data-s="'+b.side+'"'+(can?' tabindex="0" role="button" aria-label="Mark '+esc(P[bi])+' as winner of match '+b.m+'"':'')+'>'
+      +'<rect x="'+b.x+'" y="'+(b.y-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="3"/>'
+      +'<text x="'+(b.x+BW/2)+'" y="'+(b.y+4)+'" text-anchor="middle">'+esc(label)+'</text>'
+      +(bi!=null?'<title>'+esc(P[bi])+'</title>':'')+'</g>';
+  });
+  LAY.tags.forEach(function(t){
+    h+='<g class="tag"><rect x="'+(t.x-13)+'" y="'+(t.y-7)+'" width="26" height="14" rx="2"/><text x="'+t.x+'" y="'+(t.y+3.5)+'">M'+t.n+'</text></g>';
+  });
+  var cx=W/2,fy=LAY.fy;
+  h+='<text class="finalh" x="'+cx+'" y="'+(fy-34)+'">FINAL</text>'
+    +'<line class="ln" x1="'+cx+'" y1="'+(fy+7)+'" x2="'+cx+'" y2="'+(fy+56)+'"/>'
+    +'<text class="champh" x="'+cx+'" y="'+(fy+80)+'">CHAMPION</text>'
+    +'<rect class="champbox" x="'+(cx-90)+'" y="'+(fy+90)+'" width="180" height="40" rx="6"/>'
+    +'<text class="champtxt" x="'+cx+'" y="'+(fy+115)+'">'+esc(results[75]===undefined?'':trunc(P[results[75]],22))+'</text></svg>';
+  ui.scroller.innerHTML=h;
+}
+function renderList(){
+  ui.list.textContent='';
+  var shown=0;
+  ROUNDS.forEach(function(r){
+    var sec=el('section','round'),grid=el('div','grid'),n=0;
+    for(let id=r.from;id<=r.to;id++){
+      if(!matchHit(id))continue;
+      n++;shown++;
+      var pp=parts(id),w=results[id];
+      var card=el('div','card'),hd=el('header');
+      hd.appendChild(el('b',null,'M'+id));
+      hd.appendChild(el('span',null,w!==undefined?'Played':(pp[0]!=null&&pp[1]!=null?'Ready':'Waiting')));
+      card.appendChild(hd);
+      [0,1].forEach(function(s){
+        var src=s===0?M[id].a:M[id].b,idx=pp[s];
+        var b=el('button','row');b.type='button';
+        if(idx==null){b.className+=' tbd';b.textContent='Winner of M'+src.m;b.disabled=true}
+        else{
+          b.textContent=P[idx];
+          if(w!==undefined)b.className+=(w===idx?' win':' lose');
+          if(hitName(idx))b.className+=' hit';
+          if(editing){b.className+=' edit';b.addEventListener('click',function(){setWinner(id,idx)})}else b.disabled=true;
+        }
+        card.appendChild(b);
+      });
+      grid.appendChild(card);
+    }
+    if(n){sec.appendChild(el('h2',null,r.name));sec.appendChild(el('p','note',r.note));sec.appendChild(grid);ui.list.appendChild(sec)}
+  });
+  if(!shown)ui.list.appendChild(el('p','empty-note','No player matches that name.'));
+}
+function renderShare(){
+  var si=shareStart();
+  ui.shareSel.value=shareSel;
+  ui.shareAuto.textContent='Next round (automatic): '+ROUNDS[autoStart()].name;
+  ui.sharePrev.innerHTML=shareSvg(si).svg;
+}
+function render(){
+  if(!ready)return;
+  ui.played.textContent=played()+' of 75';
+  ui.updated.textContent=updated?new Date(updated).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}):'not yet';
+  if(results[75]!==undefined){ui.champ.hidden=false;ui.champ.textContent='Champion: '+P[results[75]]}else ui.champ.hidden=true;
+  ui.bracketTab.setAttribute('aria-selected',tab==='bracket');ui.listTab.setAttribute('aria-selected',tab==='list');
+  ui.scrollerBox.hidden=tab!=='bracket';ui.zoomBox.hidden=tab!=='bracket';ui.list.hidden=tab!=='list';ui.shareBox.hidden=tab!=='share';ui.shareTab.setAttribute('aria-selected',tab==='share');
+  ui.edit.classList.toggle('on',editing);ui.edit.textContent=editing?'Done editing':'Organiser';
+  ui.editbar.hidden=!editing;
+  ui.save.disabled=!dirty||busy;ui.discard.disabled=!dirty||busy;
+  ui.dirty.textContent=dirty?'Unsaved changes':'';
+  if(tab==='bracket'){var sc=ui.scroller.scrollLeft;renderBracket();ui.scroller.scrollLeft=sc}else if(tab==='list')renderList();else renderShare();
+}
+
+/* ---------- saving to GitHub ---------- */
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function save(){
+  if(busy||!dirty)return;
+  if(!CFG.repo||!CFG.token){ui.panel.hidden=false;say('Add your repository and token first.',true);return}
+  busy=true;say('Saving…');render();
+  var api='https://api.github.com/repos/'+CFG.repo+'/contents/results.json';
+  var branch=CFG.branch||'main';
+  var hdr={'Authorization':'Bearer '+CFG.token,'Accept':'application/vnd.github+json'};
+  var now=new Date().toISOString();
+  fetch(api+'?ref='+encodeURIComponent(branch),{headers:hdr,cache:'no-store'}).then(function(r){
+    if(r.status===404)return {};
+    if(!r.ok)throw {status:r.status};
+    return r.json();
+  }).then(function(cur){
+    var body={message:'Update results',content:b64(JSON.stringify({results:results,updated:now},null,1)+'\n'),branch:branch};
+    if(cur.sha)body.sha=cur.sha;
+    return fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr),body:JSON.stringify(body)});
+  }).then(function(r){
+    if(!r.ok)throw {status:r.status};
+    saved=clone(results);updated=now;dirty=false;busy=false;
+    say('Saved. Everyone sees the new results within a couple of minutes.');render();
+  }).catch(function(err){
+    busy=false;var s=err&&err.status;
+    if(s===401)say('GitHub rejected the token. Check it in Settings.',true);
+    else if(s===403)say('The token cannot write to this repository. It needs Contents: Read and write.',true);
+    else if(s===404)say('Repository or branch not found. Check the name in Settings.',true);
+    else if(s===409||s===422)say('Someone saved at the same moment. Reload the page and enter the result again.',true);
+    else say('Could not reach GitHub. Your changes are still here; try again.',true);
+    render();
+  });
+}
+function reloadResults(){
+  if(editing||dirty||busy)return;
+  getJSON('results.json').then(function(r){
+    var nr=r.results||{};
+    if(JSON.stringify(nr)!==JSON.stringify(results)){results=nr;saved=clone(nr);updated=r.updated||null;normalize();render()}
+  }).catch(function(){});
+}
+
+/* ---------- page shell ---------- */
+function build(){
+  var wrap=el('div','wrap');
+  var top=el('div','top'),left=el('div');
+  left.appendChild(el('h1',null,'Golden Wave Gaming 1v1 tournament'));
+  left.appendChild(el('p','sub','76 players, single knockout, one champion. Winner gets a Brawl Pass.'));
+  top.appendChild(left);
+  var stats=el('div','stats');
+  var c1=el('span','chip','Matches played '),b1=el('b');c1.appendChild(b1);ui.played=b1;
+  var c2=el('span','chip','Updated '),b2=el('b');c2.appendChild(b2);ui.updated=b2;
+  stats.appendChild(c1);stats.appendChild(c2);top.appendChild(stats);wrap.appendChild(top);
+  ui.champ=el('div','champ');ui.champ.hidden=true;wrap.appendChild(ui.champ);
+
+  var bar=el('div','bar'),tabs=el('div','tabs');tabs.setAttribute('role','tablist');
+  ui.bracketTab=el('button','tab','Bracket');ui.listTab=el('button','tab','Matches');ui.shareTab=el('button','tab','Share image');
+  [ui.bracketTab,ui.listTab,ui.shareTab].forEach(function(t){t.type='button';t.setAttribute('role','tab')});
+  ui.bracketTab.addEventListener('click',function(){go('bracket')});
+  ui.listTab.addEventListener('click',function(){go('list')});
+  ui.shareTab.addEventListener('click',function(){go('share')});
+  tabs.appendChild(ui.bracketTab);tabs.appendChild(ui.listTab);tabs.appendChild(ui.shareTab);bar.appendChild(tabs);
+  var s=el('input','search');s.id='player-search';s.type='search';s.placeholder='Find a player';s.setAttribute('aria-label','Find a player');
+  s.addEventListener('input',function(){
+    q=s.value.trim().toLowerCase();render();
+    if(q&&tab==='bracket'){var h=ui.scroller.querySelector('.slot.hit');if(h&&h.scrollIntoView)h.scrollIntoView({block:'nearest',inline:'center'})}
+  });
+  bar.appendChild(s);
+  ui.edit=el('button','btn','Organiser');ui.edit.type='button';
+  ui.edit.addEventListener('click',function(){editing=!editing;if(!editing)ui.panel.hidden=true;render()});
+  bar.appendChild(ui.edit);
+  ui.zoomBox=el('div','zoom');
+  [['Fit','fit'],['100%',1],['130%',1.3]].forEach(function(z){
+    var b=el('button','btn',z[0]);b.type='button';b.addEventListener('click',function(){zoom=z[1];render()});ui.zoomBox.appendChild(b);
+  });
+  bar.appendChild(ui.zoomBox);wrap.appendChild(bar);
+
+  ui.editbar=el('div','editbar');ui.editbar.hidden=true;
+  ui.editbar.appendChild(el('p',null,'Click a player to mark them as the winner of that match. Click the winner again to undo. The winner moves on automatically.'));
+  ui.dirty=el('span','chip');
+  var st=el('button','btn','Settings');st.type='button';st.addEventListener('click',function(){ui.panel.hidden=!ui.panel.hidden});
+  ui.discard=el('button','btn','Discard');ui.discard.type='button';
+  ui.discard.addEventListener('click',function(){results=clone(saved);dirty=false;normalize();say('');render()});
+  ui.save=el('button','btn primary','Save results');ui.save.type='button';ui.save.addEventListener('click',save);
+  [ui.dirty,st,ui.discard,ui.save].forEach(function(n){ui.editbar.appendChild(n)});
+  wrap.appendChild(ui.editbar);
+
+  var pn=el('form','panel');pn.hidden=true;ui.panel=pn;
+  function field(id,label,val,type,ph){
+    var l=el('label',null,label),i=el('input');i.id=id;i.type=type||'text';i.value=val||'';i.placeholder=ph||'';i.autocomplete='off';i.spellcheck=false;l.appendChild(i);pn.appendChild(l);return i;
+  }
+  var fr=field('gh-repo','GitHub repository',CFG.repo,'text','your-username/your-repo');
+  var fb=field('gh-branch','Branch',CFG.branch||'main','text','main');
+  var ft=field('gh-token','Access token',CFG.token,'password','github_pat_…');
+  pn.appendChild(el('p',null,'The token is saved only in this browser and is used only to update results.json in your repository.'));
+  var acts=el('div','acts'),ok=el('button','btn primary','Save settings');ok.type='submit';acts.appendChild(ok);pn.appendChild(acts);
+  pn.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    CFG={repo:fr.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),branch:fb.value.trim()||'main',token:ft.value.trim()};
+    try{localStorage.setItem('gwg-gh',JSON.stringify(CFG))}catch(e){}
+    ui.panel.hidden=true;say('Settings saved on this device.');
+  });
+  wrap.appendChild(pn);
+  ui.msg=el('p','msg');ui.msg.setAttribute('aria-live','polite');wrap.appendChild(ui.msg);
+
+  ui.scrollerBox=el('div');ui.scroller=el('div','scroller');ui.scrollerBox.appendChild(ui.scroller);wrap.appendChild(ui.scrollerBox);
+  ui.list=el('div','rounds');ui.list.hidden=true;wrap.appendChild(ui.list);
+  ui.shareBox=el('div','sharebox');ui.shareBox.hidden=true;
+  var sh=el('div','sharebar');
+  var lab=el('label',null,'Show the bracket from ');
+  var sel=el('select');sel.id='share-from';
+  var oa=el('option');oa.value='auto';ui.shareAuto=oa;sel.appendChild(oa);
+  for(var ri=1;ri<=6;ri++){var o=el('option',null,ROUNDS[ri].name);o.value=ri;sel.appendChild(o)}
+  sel.addEventListener('change',function(){shareSel=sel.value;render()});
+  ui.shareSel=sel;lab.appendChild(sel);sh.appendChild(lab);
+  var dl=el('button','btn primary','Download PNG');dl.type='button';dl.addEventListener('click',downloadPng);sh.appendChild(dl);
+  ui.shareBox.appendChild(sh);
+  ui.shareBox.appendChild(el('p','msg','When a round is finished, enter its results, open this tab and download the image. It only shows the players still in the tournament. Post it in your Discord server.'));
+  ui.sharePrev=el('div','sharepre');ui.shareBox.appendChild(ui.sharePrev);
+  wrap.appendChild(ui.shareBox);
+  root.textContent='';root.appendChild(wrap);
+
+  function pick(g){var id=+g.getAttribute('data-m'),s2=+g.getAttribute('data-s');setWinner(id,parts(id)[s2])}
+  ui.scroller.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('.slot.edit');if(g)pick(g)});
+  ui.scroller.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter'&&ev.key!==' ')return;var g=ev.target.closest&&ev.target.closest('.slot.edit');if(!g)return;ev.preventDefault();pick(g);
+  });
+}
+function go(t){tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}render()}
+
+/* ---------- start ---------- */
+root.textContent='Loading bracket…';
+Promise.all([getJSON('bracket.json'),getJSON('results.json').catch(function(){return {results:{}}})]).then(function(a){
+  P=a[0].players;R1=a[0].r1;R2=a[0].r2;
+  results=a[1].results||{};saved=clone(results);updated=a[1].updated||null;
+  buildGraph();normalize();LAY=layout();
+  build();ready=true;
+  if(location.hash==='#matches'||location.hash==='#list')tab='list'; if(location.hash==='#share')tab='share';
+  window.addEventListener('resize',function(){if(tab==='bracket'&&zoom==='fit')render()});
+  render();
+  setInterval(reloadResults,60000);
+}).catch(function(){
+  root.textContent='Could not load the bracket files. If you opened index.html straight from your computer, open it through GitHub Pages instead, because browsers block loading the data files from a local file.';
+});
+})();
+
+</script>
+</body>
+</html>
